@@ -21,7 +21,7 @@ The exposed VM received real login attempts from the internet. Event 4625 (faile
 
 A check for successful network and remote logons (Event 4624, logon types 3 and 10) showed only my own `azureuser` account at that time.
 
-![Failed logons](screenshots/4-failed-logons.png)
+
 
 ```kql
 SecurityEvent
@@ -40,7 +40,7 @@ SecurityEvent
 
 Technique IDs above are my mapping; not all of them were tagged inside the rules.
 
-![Active rules](screenshots/1-rules.png)
+
 
 ### DET-001: New user account
 ```kql
@@ -79,14 +79,12 @@ SecurityEvent
 | where FailedAttempts >= 5
 | project TimeGenerated, Computer, FailedAccount, FailedAttempts, SourceIPs
 ```
-![Brute force rule](screenshots/2-brute-force-rule.png)
+
 
 ## Results
 The rules generated incidents in Microsoft Defender.
 
-![Incidents](screenshots/3-incidents.png)
-![New test user](screenshots/5-new-user.png)
-![Test scheduled task](screenshots/6-scheduled-task.png)
+
 
 ## What I learned
 - A query finds activity only when I run it; a rule keeps checking on a schedule.
